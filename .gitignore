@@ -1,0 +1,63 @@
+# =========================
+# BUILD FILES
+# =========================
+target/
+build/
+
+# =========================
+# LOG FILES
+# =========================
+*.log
+logs/
+
+# =========================
+# ENV / SECRET FILES
+# =========================
+.env
+.env.*
+application-local.properties
+application-secret.properties
+
+# Optional profile-specific secrets
+src/main/resources/application-local.properties
+src/main/resources/application-secret.properties
+src/main/resources/application.properties
+# =========================
+# IDE FILES
+# =========================
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# =========================
+# OS FILES
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# TEMP FILES
+# =========================
+*.tmp
+*.temp
+
+# =========================
+# TEST / COVERAGE
+# =========================
+coverage/
