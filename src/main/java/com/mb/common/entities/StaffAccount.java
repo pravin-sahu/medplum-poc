@@ -1,5 +1,6 @@
 package com.mb.common.entities;
 
+import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 
@@ -33,6 +34,12 @@ public class StaffAccount extends BaseEntity implements UserDetails {
 
     @Column(nullable = false)
     private boolean active = true;
+
+    @Column
+    private String otp;
+
+    @Column
+    private LocalDateTime otpExpiresAt;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
