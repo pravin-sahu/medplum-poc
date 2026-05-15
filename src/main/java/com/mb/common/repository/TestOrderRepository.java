@@ -25,6 +25,6 @@ public interface TestOrderRepository
 
     boolean existsByOrderNumber(String orderNumber);
 
-    @EntityGraph(attributePaths = { "patient", "orderItems", "orderItems.test" })
+    @EntityGraph(attributePaths = { "patient", "orderItems", "orderItems.test", "orderItems.result" })
     Optional<TestOrder> findById(Long id);
 }
