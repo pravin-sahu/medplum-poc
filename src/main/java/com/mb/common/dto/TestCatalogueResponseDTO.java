@@ -18,4 +18,4 @@ public class TestCatalogueResponseDTO {
     private boolean qualitative;   
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-}
+}       
