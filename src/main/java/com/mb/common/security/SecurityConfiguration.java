@@ -20,41 +20,41 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @RequiredArgsConstructor
 public class SecurityConfiguration {
 
-    private final JwtFilter jwtFilter;
+        private final JwtFilter jwtFilter;
 
-    @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
+        @Bean
+        public PasswordEncoder passwordEncoder() {
+                return new BCryptPasswordEncoder();
+        }
 
-    @Bean
-    public AuthenticationManager authenticationManager(
-            AuthenticationConfiguration config) throws Exception {
-        return config.getAuthenticationManager();
-    }
+        @Bean
+        public AuthenticationManager authenticationManager(
+                        AuthenticationConfiguration config) throws Exception {
+                return config.getAuthenticationManager();
+        }
 
-    @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.csrf(csrf -> csrf.disable());
-        http.formLogin(form -> form.disable());
-        http.httpBasic(basic -> basic.disable());
-        http.cors(cors -> {
-        });
-        http.sessionManagement(
-                session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
-        http.authorizeHttpRequests(req -> req
-                .requestMatchers(
-                        "/api/auth/**",
-                        "/api/health",
-                        
-                        "/swagger-ui/**",
-                        "/v3/api-docs/**",
-                        "/swagger-ui.html")
-                .permitAll()
-                .anyRequest().authenticated());
-        http.addFilterBefore(jwtFilter,
-                UsernamePasswordAuthenticationFilter.class);
+        @Bean
+        public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+                http.csrf(csrf -> csrf.disable());
+                http.formLogin(form -> form.disable());
+                http.httpBasic(basic -> basic.disable());
+                http.cors(cors -> {
+                });
+                http.sessionManagement(
+                                session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+                http.authorizeHttpRequests(req -> req
+                                .requestMatchers(
+                                                "/api/auth/**",
+                                                "/api/health",
 
-        return http.build();
-    }
+                                                "/swagger-ui/**",
+                                                "/v3/api-docs/**",
+                                                "/swagger-ui.html")
+                                .permitAll()
+                                .anyRequest().authenticated());
+                http.addFilterBefore(jwtFilter,
+                                UsernamePasswordAuthenticationFilter.class);
+
+                return http.build();
+        }
 }

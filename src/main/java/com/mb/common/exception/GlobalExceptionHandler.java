@@ -18,6 +18,25 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+
+        @ExceptionHandler(
+    org.springframework.security.authentication.BadCredentialsException.class
+)
+public ResponseEntity<ErrorResponse>
+handleBadCredentials(
+        org.springframework.security.authentication.BadCredentialsException ex
+) {
+
+    return ResponseEntity
+            .status(HttpStatus.UNAUTHORIZED)
+            .body(
+                    new ErrorResponse(
+                            false,
+                            "Invalid email or password",
+                            ErrorCode.UNAUTHORIZED
+                    )
+            );
+}
         @ExceptionHandler(org.springframework.security.authorization.AuthorizationDeniedException.class)
         public ResponseEntity<ErrorResponse> handleAuthorizationDenied(
                         org.springframework.security.authorization.AuthorizationDeniedException ex) {
