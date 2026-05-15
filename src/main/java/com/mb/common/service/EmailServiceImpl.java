@@ -39,7 +39,7 @@ public class EmailServiceImpl implements EmailService {
                 + "Your account has been created on LabFlow.\n\n"
                 + "Email   : " + toEmail + "\n"
                 + "Password: " + tempPassword + "\n\n"
-                + "Please login and change your password immediately.\n\n"
+                + "Please login using above password immediately.\n\n"
                 + "Regards,\nLabFlow Team";
 
         sendEmail(toEmail, name, subject, body);

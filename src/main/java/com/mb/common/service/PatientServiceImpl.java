@@ -11,7 +11,6 @@ import com.mb.common.dto.PatientRequestDTO;
 import com.mb.common.dto.PatientResponseDTO;
 import com.mb.common.entities.Patient;
 import com.mb.common.exception.DuplicateResourceException;
-import com.mb.common.repository.PatientRepository;
 
 import lombok.RequiredArgsConstructor;
 
