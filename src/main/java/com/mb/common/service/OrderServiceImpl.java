@@ -106,7 +106,7 @@ public class OrderServiceImpl implements OrderService {
         return toResponseDTO(orderDAO.save(order));
     }
 
-    private OrderResponseDTO toResponseDTO(TestOrder order) {
+    public OrderResponseDTO toResponseDTO(TestOrder order) {
         OrderResponseDTO dto = new OrderResponseDTO();
         dto.setId(order.getId());
         dto.setOrderNumber(order.getOrderNumber());
