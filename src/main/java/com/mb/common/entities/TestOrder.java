@@ -1,4 +1,5 @@
 package com.mb.common.entities;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -17,7 +18,7 @@ import com.mb.common.enums.OrderStatus;
 public class TestOrder extends BaseEntity {
 
     @Column(nullable = false, unique = true)
-    private String orderNumber;       
+    private String orderNumber;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_id", nullable = false)
@@ -28,19 +29,18 @@ public class TestOrder extends BaseEntity {
     private OrderStatus status = OrderStatus.PENDING;
 
     @Column(nullable = false, updatable = false)
-    private LocalDateTime collectedAt;  
+    private LocalDateTime collectedAt;
 
     @Column
-    private LocalDateTime reportedAt;   
+    private LocalDateTime reportedAt;
 
     @Column
-    private String cancelReason;        
+    private String cancelReason;
 
     @OneToMany(mappedBy = "testOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderItem> orderItems = new ArrayList<>();
 
-    @Version                           
+    @Version
     private Long version;
 
-   
 }
