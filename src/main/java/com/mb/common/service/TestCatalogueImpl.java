@@ -8,6 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.mb.common.dao.TestCatalogueDao;
+import com.mb.common.dto.CatalogueStatsResponseDTO;
 import com.mb.common.dto.TestCatalogueRequestDTO;
 import com.mb.common.dto.TestCatalogueResponseDTO;
 import com.mb.common.entities.TestCatalogue;
@@ -117,4 +118,12 @@ public class TestCatalogueImpl implements TestCatalogueService {
         test.setActive(true);
         return test;
     }
+
+    public CatalogueStatsResponseDTO getStats() {
+        return new CatalogueStatsResponseDTO(
+                testCatalogueDAO.countAll(),
+                testCatalogueDAO.countActive(),
+                testCatalogueDAO.countInactive());
+    }
+
 }

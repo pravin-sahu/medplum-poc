@@ -1,5 +1,8 @@
 package com.mb.common.dao;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -50,5 +53,16 @@ public class OrderDaoImpl implements OrderDao {
         return orderRepository.save(order);
     }
 
+    public long countByStatus(OrderStatus status) {
+        return orderRepository.countByStatus(status);
+    }
 
+    public Long countAll() {
+        return orderRepository.count();
+    }
+
+    public Integer countCreatedToday() {
+        LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
+        return orderRepository.countCreatedToday(startOfDay);
+    }
 }

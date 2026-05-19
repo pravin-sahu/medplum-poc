@@ -1,5 +1,3 @@
-
-
 package com.mb.common.specs;
 
 import com.mb.common.entities.TestCatalogue;

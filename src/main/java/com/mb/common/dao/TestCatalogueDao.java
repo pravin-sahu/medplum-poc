@@ -8,7 +8,6 @@ import org.springframework.data.domain.Pageable;
 
 import com.mb.common.entities.TestCatalogue;
 
-
 public interface TestCatalogueDao {
 
     Page<TestCatalogue> findAll(Pageable pageable);
@@ -25,4 +24,10 @@ public interface TestCatalogueDao {
             Boolean qualitative, Pageable pageable);
 
     TestCatalogue save(TestCatalogue test);
+
+    Long countAll();
+
+    Integer countActive();
+
+    Integer countInactive();
 }

@@ -17,4 +17,8 @@ public interface TestCatalogueRepository
 
     Optional<TestCatalogue> findByCode(String code);
 
+    Integer countByActiveTrue();
+
+    Integer countByActiveFalse();
+
 }

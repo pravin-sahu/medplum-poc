@@ -24,4 +24,8 @@ public interface PatientDao {
 
     Patient save(Patient patient);
 
+    Integer countRegisteredToday();
+
+    Long countAll();
+
 }

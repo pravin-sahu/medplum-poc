@@ -1,6 +1,9 @@
 
 package com.mb.common.dao;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -51,6 +54,15 @@ public class PatientDaoImpl implements PatientDao {
                 .where(PatientSpecification.hasKeyword(keyword));
 
         return patientRepository.findAll(spec, pageable);
+    }
+
+    public Integer countRegisteredToday() {
+        LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
+        return patientRepository.countRegisteredToday(startOfDay);
+    }
+
+    public Long countAll() {
+        return patientRepository.count();
     }
 
 }

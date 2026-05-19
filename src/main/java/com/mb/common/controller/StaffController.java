@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.mb.common.dto.StaffRequestDTO;
 import com.mb.common.dto.StaffResponseDTO;
+import com.mb.common.dto.StaffStatsResponseDTO;
 import com.mb.common.service.StaffService;
 
 import jakarta.validation.Valid;
@@ -26,20 +27,25 @@ public class StaffController {
 
     private final StaffService staffService;
 
-   @GetMapping
-public ResponseEntity<Page<StaffResponseDTO>> getAll(
-        @RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "10") int size,
-        @RequestParam(defaultValue = "createdAt") String sortBy,
-        @RequestParam(defaultValue = "desc") String sortDir) {
+    @GetMapping
+    public ResponseEntity<Page<StaffResponseDTO>> getAll(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "createdAt") String sortBy,
+            @RequestParam(defaultValue = "desc") String sortDir) {
 
-    Sort sort = sortDir.equalsIgnoreCase("desc")
-            ? Sort.by(sortBy).descending()
-            : Sort.by(sortBy).ascending();
+        Sort sort = sortDir.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
 
-    Pageable pageable = PageRequest.of(page, size, sort);
-    return ResponseEntity.ok(staffService.getAll(pageable));
-}
+        Pageable pageable = PageRequest.of(page, size, sort);
+        return ResponseEntity.ok(staffService.getAll(pageable));
+    }
+
+    @GetMapping("/stats")
+    public ResponseEntity<StaffStatsResponseDTO> getStats() {
+        return ResponseEntity.ok(staffService.getStats());
+    }
 
     @GetMapping("/{id}")
     public ResponseEntity<StaffResponseDTO> getById(@PathVariable Long id) {
@@ -55,4 +61,5 @@ public ResponseEntity<Page<StaffResponseDTO>> getAll(
     public ResponseEntity<StaffResponseDTO> deactivate(@PathVariable Long id) {
         return ResponseEntity.ok(staffService.deactivate(id));
     }
+
 }

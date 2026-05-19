@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.mb.common.dto.CancelOrderRequestDTO;
 import com.mb.common.dto.OrderRequestDTO;
 import com.mb.common.dto.OrderResponseDTO;
+import com.mb.common.dto.OrderStatsResponseDTO;
 import com.mb.common.enums.OrderStatus;
 import com.mb.common.service.OrderService;
 
@@ -28,57 +29,63 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class OrderController {
 
-    private final OrderService orderService;
-    
-    @GetMapping
-    public ResponseEntity<Page<OrderResponseDTO>> getAll(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "createdAt") String sortBy,
-            @RequestParam(defaultValue = "desc") String sortDir) {
+        private final OrderService orderService;
 
-        Sort sort = sortDir.equalsIgnoreCase("desc")
-                ? Sort.by(sortBy).descending()
-                : Sort.by(sortBy).ascending();
+        @GetMapping
+        public ResponseEntity<Page<OrderResponseDTO>> getAll(
+                        @RequestParam(defaultValue = "0") int page,
+                        @RequestParam(defaultValue = "10") int size,
+                        @RequestParam(defaultValue = "createdAt") String sortBy,
+                        @RequestParam(defaultValue = "desc") String sortDir) {
 
-        return ResponseEntity.ok(
-                orderService.getAll(PageRequest.of(page, size, sort)));
-    }
+                Sort sort = sortDir.equalsIgnoreCase("desc")
+                                ? Sort.by(sortBy).descending()
+                                : Sort.by(sortBy).ascending();
 
-    @GetMapping("/{id}")
-    public ResponseEntity<OrderResponseDTO> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(orderService.getById(id));
-    }
+                return ResponseEntity.ok(
+                                orderService.getAll(PageRequest.of(page, size, sort)));
+        }
 
-    @GetMapping("/search")
-    public ResponseEntity<Page<OrderResponseDTO>> search(
-            @RequestParam(required = false) String keyword,
-            @RequestParam(required = false) OrderStatus status,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "createdAt") String sortBy,
-            @RequestParam(defaultValue = "desc") String sortDir) {
+        @GetMapping("/stats")
+        public ResponseEntity<OrderStatsResponseDTO> getStats() {
+                return ResponseEntity.ok(orderService.getStats());
+        }
 
-        Sort sort = sortDir.equalsIgnoreCase("desc")
-                ? Sort.by(sortBy).descending()
-                : Sort.by(sortBy).ascending();
+        @GetMapping("/{id}")
+        public ResponseEntity<OrderResponseDTO> getById(@PathVariable Long id) {
+                return ResponseEntity.ok(orderService.getById(id));
+        }
 
-        return ResponseEntity.ok(
-                orderService.search(keyword, status, PageRequest.of(page, size, sort)));
-    }
+        @GetMapping("/search")
+        public ResponseEntity<Page<OrderResponseDTO>> search(
+                        @RequestParam(required = false) String keyword,
+                        @RequestParam(required = false) OrderStatus status,
+                        @RequestParam(defaultValue = "0") int page,
+                        @RequestParam(defaultValue = "10") int size,
+                        @RequestParam(defaultValue = "createdAt") String sortBy,
+                        @RequestParam(defaultValue = "desc") String sortDir) {
 
-    @PostMapping
-    public ResponseEntity<OrderResponseDTO> create(
-            @Valid @RequestBody OrderRequestDTO request) {
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(orderService.create(request));
-    }
+                Sort sort = sortDir.equalsIgnoreCase("desc")
+                                ? Sort.by(sortBy).descending()
+                                : Sort.by(sortBy).ascending();
 
-    @PatchMapping("/{id}/cancel")
-    public ResponseEntity<OrderResponseDTO> cancel(
-            @PathVariable Long id,
-            @Valid @RequestBody CancelOrderRequestDTO request) {
-        return ResponseEntity.ok(orderService.cancel(id, request));
-    }
+                return ResponseEntity.ok(
+                                orderService.search(keyword, status, PageRequest.of(page, size, sort)));
+        }
+
+        @PostMapping
+        public ResponseEntity<OrderResponseDTO> create(
+                        @Valid @RequestBody OrderRequestDTO request) {
+                return ResponseEntity
+                                .status(HttpStatus.CREATED)
+                                .body(orderService.create(request));
+        }
+
+        @PatchMapping("/{id}/cancel")
+        public ResponseEntity<OrderResponseDTO> cancel(
+                        @PathVariable Long id,
+                        @Valid @RequestBody CancelOrderRequestDTO request) {
+                return ResponseEntity.ok(orderService.cancel(id, request));
+        }
+
 }

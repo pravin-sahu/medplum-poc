@@ -20,6 +20,7 @@ import com.mb.common.dto.LoginResponseDTO;
 import com.mb.common.dto.ResetPasswordRequestDTO;
 import com.mb.common.dto.StaffRequestDTO;
 import com.mb.common.dto.StaffResponseDTO;
+import com.mb.common.dto.StaffStatsResponseDTO;
 import com.mb.common.entities.Role;
 import com.mb.common.entities.StaffAccount;
 import com.mb.common.enums.RoleName;
@@ -41,7 +42,6 @@ public class StaffServiceImpl implements StaffService {
     private final StaffDao staffDao;
     private final PasswordEncoder passwordEncoder;
     private final RoleDao roleDao;
-
     private final EmailService emailService;
 
     @Override
@@ -96,7 +96,7 @@ public class StaffServiceImpl implements StaffService {
                 .map(t -> {
                     StaffResponseDTO response = modelMapper.map(t, StaffResponseDTO.class);
 
-                       response.setRole(t.getRole().getName().name());
+                    response.setRole(t.getRole().getName().name());
 
                     return response;
                 });
@@ -152,5 +152,12 @@ public class StaffServiceImpl implements StaffService {
         dto.setActive(staff.isActive());
 
         return dto;
+    }
+
+    public StaffStatsResponseDTO getStats() {
+        return new StaffStatsResponseDTO(
+                staffDao.countAll(),
+                staffDao.countByRole(RoleName.ROLE_ADMIN),
+                staffDao.countActive());
     }
 }

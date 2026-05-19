@@ -22,7 +22,7 @@ public class UserDetailServiceImpl implements UserDetailsService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
         return accountRepository.findByEmail(username)
-                .orElseThrow(() -> new ResourceNotFound(username + "doesn't exist!"));
+                .orElseThrow(() -> new UsernameNotFoundException(username + "doesn't exist!"));
 
     }
 

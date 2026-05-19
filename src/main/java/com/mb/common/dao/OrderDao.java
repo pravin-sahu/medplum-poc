@@ -21,4 +21,10 @@ public interface OrderDao {
     Page<TestOrder> search(String keyword, OrderStatus status, Pageable pageable);
 
     TestOrder save(TestOrder order);
+
+    long countByStatus(OrderStatus status);
+
+    Long countAll();
+
+    Integer countCreatedToday();
 }

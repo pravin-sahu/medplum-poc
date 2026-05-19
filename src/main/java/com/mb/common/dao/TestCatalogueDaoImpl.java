@@ -65,4 +65,17 @@ public class TestCatalogueDaoImpl implements TestCatalogueDao {
     public TestCatalogue save(TestCatalogue test) {
         return testCatalogueRepository.save(test);
     }
+
+    
+public Long countAll() {
+    return testCatalogueRepository.count();
+}
+
+public Integer countActive() {
+    return testCatalogueRepository.countByActiveTrue();
+}
+
+public Integer countInactive() {
+    return testCatalogueRepository.countByActiveFalse();
+}
 }

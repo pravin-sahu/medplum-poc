@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 
 import com.mb.common.dto.PatientRequestDTO;
 import com.mb.common.dto.PatientResponseDTO;
+import com.mb.common.dto.PatientStatsResponseDTO;
 import com.mb.common.entities.Patient;
 
 public interface PatientService {
@@ -18,7 +19,9 @@ public interface PatientService {
 
     PatientResponseDTO update(Long id, PatientRequestDTO request);
 
-    public Page<PatientResponseDTO> search(String keyword,
+    Page<PatientResponseDTO> search(String keyword,
 
             Pageable pageable);
+
+    PatientStatsResponseDTO getStats();
 }

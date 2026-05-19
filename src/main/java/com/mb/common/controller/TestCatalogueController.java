@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.mb.common.dto.CatalogueStatsResponseDTO;
 import com.mb.common.dto.TestCatalogueRequestDTO;
 import com.mb.common.dto.TestCatalogueResponseDTO;
 import com.mb.common.service.TestCatalogueService;
@@ -49,6 +50,11 @@ public class TestCatalogueController {
 
         return ResponseEntity.ok(
                 testCatalogueService.getAll(PageRequest.of(page, size, sort)));
+    }
+
+    @GetMapping("/stats")
+    public ResponseEntity<CatalogueStatsResponseDTO> getStats() {
+        return ResponseEntity.ok(testCatalogueService.getStats());
     }
 
     @GetMapping("/{id}")

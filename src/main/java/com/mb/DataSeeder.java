@@ -23,7 +23,7 @@ public class DataSeeder implements ApplicationRunner {
     private final TestCatalogueRepository testCatalogueRepository;
     private final PasswordEncoder passwordEncoder;
 
-    @Override
+    @Override   
     public void run(ApplicationArguments args) throws Exception {
         seedRoles();
         seedStaff();
@@ -123,7 +123,7 @@ public class DataSeeder implements ApplicationRunner {
         }
 
         // numeric tests
-        testCatalogueRepository.save(buildTest("Haemoglobin",      "HB",  "g/dL",  12.0, 17.0));
+        testCatalogueRepository.save(buildTest("Haemoglobin",      "HB",  "g/dL",  12.0, 17.0));    
         testCatalogueRepository.save(buildTest("Blood Glucose",    "RBS", "mg/dL", 70.0, 140.0));
         testCatalogueRepository.save(buildTest("Creatinine",       "CREAT","mg/dL", 0.6,  1.2));
         testCatalogueRepository.save(buildTest("Platelet Count",   "PLT", "lakh/µL",1.5,  4.5));

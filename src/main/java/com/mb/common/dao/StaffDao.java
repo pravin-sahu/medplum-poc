@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import com.mb.common.entities.StaffAccount;
+import com.mb.common.enums.RoleName;
 
 public interface StaffDao {
 
@@ -21,4 +22,9 @@ public interface StaffDao {
 
     boolean existsByEmail(String email);
 
+    Long countAll();
+
+    Integer countActive();
+
+    Integer countByRole(RoleName roleName);
 }

@@ -7,6 +7,7 @@ import com.mb.common.dto.CancelOrderRequestDTO;
 
 import com.mb.common.dto.OrderRequestDTO;
 import com.mb.common.dto.OrderResponseDTO;
+import com.mb.common.dto.OrderStatsResponseDTO;
 import com.mb.common.entities.TestOrder;
 import com.mb.common.enums.OrderStatus;
 
@@ -26,4 +27,6 @@ public interface OrderService {
 
     OrderResponseDTO toResponseDTO(TestOrder order);
 
+    OrderStatsResponseDTO getStats();
+        
 }

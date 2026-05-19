@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.mb.common.dao.OrderDao;
 import com.mb.common.dao.OrderItemDao;
@@ -15,6 +16,7 @@ import com.mb.common.dto.CancelOrderRequestDTO;
 import com.mb.common.dto.OrderItemResponseDTO;
 import com.mb.common.dto.OrderRequestDTO;
 import com.mb.common.dto.OrderResponseDTO;
+import com.mb.common.dto.OrderStatsResponseDTO;
 import com.mb.common.entities.OrderItem;
 import com.mb.common.entities.Patient;
 import com.mb.common.entities.TestCatalogue;
@@ -29,6 +31,7 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class OrderServiceImpl implements OrderService {
     private final OrderDao orderDAO;
     private final OrderItemDao orderItemDAO;
@@ -146,5 +149,14 @@ public class OrderServiceImpl implements OrderService {
                 item.getTest().getRefRangeLow() == null &&
                         item.getTest().getRefRangeHigh() == null);
         return dto;
+    }
+
+    public OrderStatsResponseDTO getStats() {
+        return new OrderStatsResponseDTO(
+                orderDAO.countAll(),
+                orderDAO.countByStatus(OrderStatus.PENDING),
+                orderDAO.countByStatus(OrderStatus.REPORTED),
+                orderDAO.countByStatus(OrderStatus.CANCELLED),
+                orderDAO.countCreatedToday());
     }
 }

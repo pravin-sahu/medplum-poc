@@ -12,6 +12,7 @@ import com.mb.common.dto.LoginResponseDTO;
 import com.mb.common.dto.ResetPasswordRequestDTO;
 import com.mb.common.dto.StaffRequestDTO;
 import com.mb.common.dto.StaffResponseDTO;
+import com.mb.common.dto.StaffStatsResponseDTO;
 
 public interface StaffService {
 
@@ -21,13 +22,14 @@ public interface StaffService {
 
     void resetPassword(ResetPasswordRequestDTO request);
 
+    Page<StaffResponseDTO> getAll(Pageable pageable);
 
+    StaffResponseDTO getById(Long id);
 
-     Page<StaffResponseDTO> getAll(Pageable pageable) ;
+    StaffResponseDTO create(StaffRequestDTO request);
 
-     StaffResponseDTO getById(Long id) ;
+    StaffResponseDTO deactivate(Long id);
 
-     StaffResponseDTO create(StaffRequestDTO request) ;
-     StaffResponseDTO deactivate(Long id);
+    StaffStatsResponseDTO getStats();
 
 }
