@@ -20,8 +20,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @RequiredArgsConstructor
 public class SecurityConfiguration {
 
-        private final JwtFilter jwtFilter;
-
         @Bean
         public PasswordEncoder passwordEncoder() {
                 return new BCryptPasswordEncoder();
@@ -43,17 +41,7 @@ public class SecurityConfiguration {
                 http.sessionManagement(
                                 session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
                 http.authorizeHttpRequests(req -> req
-                                .requestMatchers(
-                                                "/api/auth/**",
-                                                "/api/health",
-
-                                                "/swagger-ui/**",
-                                                "/v3/api-docs/**",
-                                                "/swagger-ui.html")
-                                .permitAll()
-                                .anyRequest().authenticated());
-                http.addFilterBefore(jwtFilter,
-                                UsernamePasswordAuthenticationFilter.class);
+                                .anyRequest().permitAll());
 
                 return http.build();
         }

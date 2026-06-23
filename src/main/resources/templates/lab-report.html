@@ -1,0 +1,326 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @page {
+        size: A4;
+        margin: 40px 45px 60px 45px; /* extra bottom for footer */
+
+        @bottom-center {
+          content: "Page " counter(page) " of " counter(pages);
+          font-size: 9px;
+          color: #aaa;
+        }
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        color: #2c2c2c;
+        padding: 40px;
+      }
+
+      /* ── Header ── */
+      .header {
+        border-bottom: 3px solid #1e406e;
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+      }
+
+      .header h1 {
+        font-size: 22px;
+        color: #1e406e;
+        margin-bottom: 2px;
+      }
+
+      .header p {
+        font-size: 11px;
+        color: #888;
+      }
+
+      /* ── Patient Info Grid ── */
+      .info-grid {
+        width: 100%;
+        margin-bottom: 20px;
+        border-collapse: collapse;
+      }
+
+      .info-grid td {
+        width: 25%;
+        padding: 6px 10px 6px 0;
+        vertical-align: top;
+      }
+
+      .info-label {
+        font-size: 9px;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      .info-value {
+        font-size: 12px;
+        font-weight: bold;
+        color: #1e406e;
+      }
+
+      /* ── Divider ── */
+      .divider {
+        border: none;
+        border-top: 1px solid #d0d7e2;
+        margin: 16px 0;
+      }
+
+      /* ── Section Title ── */
+      .section-title {
+        font-size: 13px;
+        font-weight: bold;
+        color: #1e406e;
+        margin-bottom: 10px;
+      }
+
+      /* ── Results Table ── */
+      .results-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+      }
+
+      .results-table thead tr {
+        background-color: #1e406e;
+        color: white;
+      }
+
+      .results-table thead th {
+        padding: 8px 10px;
+        text-align: left;
+        font-size: 10px;
+        font-weight: bold;
+      }
+
+      .results-table tbody tr {
+        border-bottom: 1px solid #e8ecf0;
+      }
+
+      .results-table tbody tr.alt {
+        background-color: #f5f7fa;
+      }
+
+      .results-table tbody td {
+        padding: 7px 10px;
+        font-size: 11px;
+      }
+
+      /* ── Flag Badge ── */
+      .flag-normal {
+        color: #27ae60;
+        font-weight: bold;
+      }
+
+      .flag-abnormal {
+        color: #c0392b;
+        font-weight: bold;
+      }
+
+      /* ── Summary ── */
+      .summary {
+        margin-top: 10px;
+        padding: 10px 14px;
+        background-color: #f0f4f9;
+        border-left: 4px solid #1e406e;
+        font-size: 11px;
+      }
+
+      .summary.has-abnormal {
+        border-left-color: #c0392b;
+        background-color: #fdf3f2;
+      }
+
+      .summary span {
+        margin-right: 24px;
+      }
+
+      .abnormal-warning {
+        color: #c0392b;
+        font-weight: bold;
+      }
+
+      /* ── Footer ── */
+      .footer {
+        margin-top: 30px;
+        border-top: 1px solid #d0d7e2;
+        padding-top: 12px;
+        font-size: 9px;
+        color: #aaa;
+        text-align: center;
+      }
+
+      .section-title {
+        page-break-before: always;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <div class="header">
+      <div
+        style="display: flex; flex-direction: column; justify-content: center"
+      >
+        <h1>LabFlow Lite</h1>
+        <p>Diagnostic Laboratory Report</p>
+      </div>
+      <!-- add this -->
+      <img
+        th:if="${logoBase64 != null}"
+        th:src="'data:image/png;base64,' + ${logoBase64}"
+        alt="LabFlow Logo"
+        style="height: 48px; width: auto"
+      />
+    </div>
+
+    <!-- ── Patient Info ───────────────────────────────────── -->
+
+    <table
+      class="info-grigenerate a modern logo for application labflow which is lab test reporting and management portal logo should be polished a big companies like a professional logodesigner has maked"
+    >
+      <tr>
+        <td>
+          <span class="info-label">Patient Name</span>
+          <span class="info-value" th:text="${report.patientName}">—</span>
+        </td>
+        <td>
+          <span class="info-label">Order Number</span>
+          <span class="info-value" th:text="${report.orderNumber}">—</span>
+        </td>
+        <td>
+          <span class="info-label">Age / Gender</span>
+          <span
+            class="info-value"
+            th:text="${report.patientAge} + ' yrs  /  ' + ${report.patientGender}"
+            >—</span
+          >
+        </td>
+        <td>
+          <span class="info-label">Mobile</span>
+          <span class="info-value" th:text="${report.patientMobile}">—</span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <span class="info-label">Referring Doctor</span>
+          <span
+            class="info-value"
+            th:text="${report.referringDoctor != null ? report.referringDoctor : '—'}"
+            >—</span
+          >
+        </td>
+        <td>
+          <span class="info-label">Collected At</span>
+          <span
+            class="info-value"
+            th:text="${#temporals.format(report.collectedAt, 'dd MMM yyyy, hh:mm a')}"
+            >—</span
+          >
+        </td>
+
+        <td>
+          <span class="info-label">Reported At</span>
+          <span
+            class="info-value"
+            th:text="${#temporals.format(report.reportedAt, 'dd MMM yyyy, hh:mm a')}"
+            >—</span
+          >
+        </td>
+        <td>
+          <span class="info-label">Status</span>
+          <span class="info-value" th:text="${report.status}">—</span>
+        </td>
+      </tr>
+    </table>
+
+    <hr class="divider" />
+
+    <!-- ── Results Table ──────────────────────────────────── -->
+    <div class="section-title">Test Results</div>
+
+    <table class="results-table">
+      <thead>
+        <tr>
+          <th style="width: 28%">Test Name</th>
+          <th style="width: 12%">Code</th>
+          <th style="width: 14%">Result</th>
+          <th style="width: 10%">Unit</th>
+          <th style="width: 22%">Ref Range</th>
+          <th style="width: 14%">Flag</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr
+          th:each="item, iterStat : ${report.results}"
+          th:class="${iterStat.odd} ? 'alt' : ''"
+        >
+          <td th:text="${item.testName}">—</td>
+          <td th:text="${item.testCode}">—</td>
+          <td th:text="${item.resultValue != null ? item.resultValue : '—'}">
+            —
+          </td>
+          <td th:text="${item.unit != null ? item.unit : '—'}">—</td>
+          <td
+            th:text="${item.refRangeDisplay != null ? item.refRangeDisplay : '—'}"
+          >
+            —
+          </td>
+          <td>
+            <span
+              th:if="${item.abnormal}"
+              class="flag-abnormal"
+              th:text="${item.flag}"
+              >HIGH</span
+            >
+            <span
+              th:unless="${item.abnormal}"
+              class="flag-normal"
+              th:text="${item.flag != null ? item.flag : 'NORMAL'}"
+              >NORMAL</span
+            >
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ── Summary ────────────────────────────────────────── -->
+    <div th:class="${report.hasAbnormal} ? 'summary has-abnormal' : 'summary'">
+      <span
+        >Total Tests: <strong th:text="${report.totalTests}">0</strong></span
+      >
+      <span
+        >Normal:
+        <strong th:text="${report.totalTests - report.abnormalCount}"
+          >0</strong
+        ></span
+      >
+      <span
+        >Abnormal: <strong th:text="${report.abnormalCount}">0</strong></span
+      >
+      <span th:if="${report.hasAbnormal}" class="abnormal-warning">
+        ⚠ Review required — abnormal values detected
+      </span>
+    </div>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <div class="footer">
+      This is a computer-generated report and does not require a physical
+      signature. &nbsp;|&nbsp; Report ID:
+      <span th:text="${report.orderId}"></span> &nbsp;|&nbsp; Order:
+      <span th:text="${report.orderNumber}"></span>
+    </div>
+  </body>
+</html>

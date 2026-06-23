@@ -1,87 +1,48 @@
 package com.mb.common.controller;
 
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
-
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import com.mb.common.dto.PatientRequestDTO;
-import com.mb.common.dto.PatientResponseDTO;
-import com.mb.common.dto.PatientStatsResponseDTO;
-import com.mb.common.entities.Patient;
+import com.mb.common.dto.PatientDTO;
 import com.mb.common.service.PatientService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
-import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/patients")
 @RequiredArgsConstructor
+@Slf4j
 public class PatientController {
 
-        private final PatientService patientService;
+    private final PatientService patientService;
 
-        @GetMapping
-        public ResponseEntity<Page<PatientResponseDTO>> getAll(
-                        @RequestParam(defaultValue = "0") int page,
-                        @RequestParam(defaultValue = "10") int size,
-                        @RequestParam(defaultValue = "createdAt") String sortBy,
-                        @RequestParam(defaultValue = "desc") String sortDir) {
+    @PostMapping
+    public ResponseEntity<?> createPatient(@RequestBody PatientDTO dto) {
+        return ResponseEntity.ok(patientService.createPatient(dto));
+    }
 
-                Sort sort = sortDir.equalsIgnoreCase("desc")
-                                ? Sort.by(sortBy).descending()
-                                : Sort.by(sortBy).ascending();
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getPatient(@PathVariable String id) {
+        return ResponseEntity.ok(patientService.getPatient(id));
+    }
 
-                return ResponseEntity.ok(
-                                patientService.getAll(PageRequest.of(page, size, sort)));
-        }
+    @GetMapping
+    public ResponseEntity<?> searchPatients(
+            @RequestParam(required = false) String name) {
+        return ResponseEntity.ok(patientService.searchPatients(name));
+    }
 
-        @GetMapping("/{id}")
-        public ResponseEntity<PatientResponseDTO> getById(@PathVariable Long id) {
-                return ResponseEntity.ok(patientService.getById(id));
-        }
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updatePatient(
+            @PathVariable String id,
+            @RequestBody PatientDTO dto) {
+        return ResponseEntity.ok(patientService.updatePatient(id, dto));
+    }
 
-        @PostMapping
-        public ResponseEntity<PatientResponseDTO> create(
-                        @Valid @RequestBody PatientRequestDTO request) {
-                return ResponseEntity
-                                .status(HttpStatus.CREATED)
-                                .body(patientService.create(request));
-        }
-
-        @PutMapping("/{id}")
-        public ResponseEntity<PatientResponseDTO> update(
-                        @PathVariable Long id,
-                        @Valid @RequestBody PatientRequestDTO request) {
-                return ResponseEntity.ok(patientService.update(id, request));
-        }
-
-        @GetMapping("/search")
-        public ResponseEntity<Page<PatientResponseDTO>> search(
-                        @RequestParam(required = false) String keyword,
-
-                        @RequestParam(defaultValue = "0") int page,
-                        @RequestParam(defaultValue = "10") int size,
-                        @RequestParam(defaultValue = "createdAt") String sortBy,
-                        @RequestParam(defaultValue = "desc") String sortDir) {
-
-                Sort sort = sortDir.equalsIgnoreCase("desc")
-                                ? Sort.by(sortBy).descending()
-                                : Sort.by(sortBy).ascending();
-
-                return ResponseEntity.ok(
-                                patientService.search(
-                                                keyword,
-                                                PageRequest.of(page, size, sort)));
-        }
-
-        @GetMapping("/stats")
-        public ResponseEntity<PatientStatsResponseDTO> getStats() {
-                return ResponseEntity.ok(patientService.getStats());
-        }
-
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deletePatient(@PathVariable String id) {
+        patientService.deletePatient(id);
+        return ResponseEntity.noContent().build();
+    }
 }
